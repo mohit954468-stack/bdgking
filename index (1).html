@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BDGKING – Free Play</title>
+<style>
+:root{--bg:#222;--panel:#30302f;--panel2:#414141;--gold:#e8c46c;--gold2:#f8e39a;--muted:#aaa;--green:#18ae68;--red:#d83d42;--violet:#9c45d5;--blue:#548bd1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:16px/1.4 Arial,sans-serif;max-width:760px;margin:auto;padding-bottom:78px}
+header{height:68px;background:#3c3c3c;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:5;border-bottom:1px solid #555}
+.brand{font-weight:900;letter-spacing:2px;font-size:25px;color:#f3ca36;text-shadow:0 1px #8a5a00;border-top:2px solid #b99526;border-bottom:2px solid #b99526;padding:3px 8px}
+header small{color:#ddd}.page{display:none;padding:16px}.page.active{display:block}
+.hero{background:linear-gradient(115deg,#f6df93,#c99b42);color:#35250b;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 5px 14px #0005}
+.hero h2{margin:0 0 5px;font-size:24px}.hero p{margin:0}
+.section-title{font-weight:700;margin:18px 2px 10px;color:var(--gold2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{background:linear-gradient(145deg,#f4dc91,#c79b43);color:#38290e;border-radius:16px;padding:18px 8px;text-align:center;font-weight:bold;min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:8px;box-shadow:0 3px 8px #0005}.tile .emoji{font-size:30px}
+.notice{background:#393939;color:#ddd;padding:12px;border-radius:12px;margin:12px 0;font-size:13px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}.tab{background:#4b4b4b;border:0;color:#eee;border-radius:12px;padding:12px 4px;font-size:13px}.tab.selected{background:linear-gradient(135deg,#ffe9a2,#d0a348);color:#593d0a;font-weight:bold}
+.goldbox{background:linear-gradient(115deg,#f6df93,#c99b42);color:#4a3510;border-radius:16px;padding:14px;margin:12px 0}
+.timerrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.timer{font-size:28px;font-weight:900;letter-spacing:4px;background:#292929;color:#fff;padding:6px 10px;border-radius:8px}
+.colorrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.pick{border:0;border-radius:12px;padding:15px 4px;color:white;font-size:18px;font-weight:bold}.pick.green{background:var(--green)}.pick.red{background:var(--red)}.pick.violet{background:var(--violet)}.pick.chosen{outline:3px solid #ffe69a;outline-offset:2px}
+.numbergrid{background:#191919;padding:14px;border-radius:16px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.ball{border:0;aspect-ratio:1;border-radius:50%;font-size:27px;font-weight:900;color:white;text-shadow:0 1px 2px #555;box-shadow:inset 0 4px 5px #fff9,inset 0 -5px 8px #0005,0 3px 4px #0008;border:4px solid #ddd}
+.ball.red{background:linear-gradient(145deg,#ff8585,#d51f39)}.ball.green{background:linear-gradient(145deg,#91efbd,#0a9b5a)}.ball.violet{background:linear-gradient(145deg,#e6a7ff,#8535cb)}
+.ball.chosen{outline:3px solid var(--gold2);outline-offset:2px}
+.multis{display:flex;gap:7px;overflow:auto;margin:12px 0}.multi{background:#191919;border:1px solid #555;color:#ddd;border-radius:10px;padding:10px 13px;white-space:nowrap}.multi.active{background:var(--green);color:white}
+.bigsmall{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden;margin:14px 0}.bigsmall button{border:0;padding:15px;color:#fff;font-size:20px;background:#d99535}.bigsmall button+button{background:var(--blue)}.bigsmall button.chosen{filter:brightness(1.2);outline:3px solid white;outline-offset:-4px}
+.historytabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 10px}.historytabs button{border:0;background:#3b3b3b;color:#ddd;border-radius:10px;padding:13px 4px}.historytabs button.active{background:linear-gradient(120deg,#ffeaa1,#cda34d);color:#66450c;font-weight:bold}
+.tablewrap{overflow:auto;background:#30302f;border-radius:12px}table{width:100%;border-collapse:collapse;min-width:440px}th{background:#3d3b4a;padding:13px 8px}td{text-align:center;padding:12px 7px;border-bottom:1px solid #414141}td:first-child{text-align:left;font-size:13px;color:#ddd}.num{font-size:25px;font-weight:bold}.dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin:0 3px}.dot.red{background:var(--red)}.dot.green{background:var(--green)}.dot.violet{background:#d64ed0}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#383838;border-radius:14px;padding:18px}.stat b{display:block;color:var(--gold2);font-size:21px;margin-top:7px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);background:#333;border-top:1px solid #555;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:8}.nav button{border:0;background:none;color:#bbb;font-size:12px;padding:4px}.nav button.active{color:var(--gold2)}.nav span{display:block;font-size:22px;margin-bottom:2px}
+.primary{background:linear-gradient(120deg,#f7df96,#c99a3e);border:0;border-radius:12px;padding:13px 18px;color:#4c3307;font-weight:bold;width:100%;margin-top:10px}
+.result{background:#191919;border-radius:14px;padding:16px;text-align:center;margin:12px 0}.result strong{font-size:44px;color:var(--gold2)}
+@media(min-width:600px){.page{padding:22px}.tile{min-height:125px}.ball{font-size:34px}}
+</style>
+</head>
+<body>
+<header><small>‹</small><div class="brand">BDGKING</div><small onclick="show('admin')" style="cursor:pointer">ADMIN&nbsp; ▦</small></header>
+
+<main>
+<section id="home" class="page active">
+ <div class="hero"><h2>Welcome to BDGKING</h2><p>Play for fun • No cash • No deposits</p></div>
+ <div class="notice">✨ Welcome! Explore free number and colour games. Points are for on-screen practice only and have no cash value.</div>
+ <div class="section-title">GAME COLLECTION</div>
+ <div class="cards">
+  <div class="tile" onclick="show('game')"><div class="emoji">🎱</div>WinGo</div>
+  <div class="tile" onclick="show('game')"><div class="emoji">🔢</div>Big & Small</div>
+  <div class="tile" onclick="show('game')"><div class="emoji">🎨</div>Colour Play</div>
+  <div class="tile" onclick="show('game')"><div class="emoji">🎯</div>Lucky Number</div>
+  <div class="tile" onclick="show('history')"><div class="emoji">📊</div>Game History</div>
+  <div class="tile" onclick="show('account')"><div class="emoji">👑</div>My Account</div>
+ </div>
+ <div class="section-title">DIGITAL SERVICES</div>
+ <div class="cards">
+  <div class="tile" onclick="openPayment('Digital service purchase')"><div class="emoji">📱</div>Digital Service</div>
+  <div class="tile" onclick="openPayment('Subscription purchase')"><div class="emoji">💻</div>Subscription</div>
+  <div class="tile" onclick="show('payment')"><div class="emoji">▦</div>UPI Payment</div>
+ </div>
+ <div class="section-title">QUICK PLAY</div>
+ <button class="primary" onclick="show('game')">Play WinGo Free →</button>
+ <button class="primary" onclick="show('payment')">Open UPI Payment Section →</button>
+</section>
+
+<section id="game" class="page">
+ <div class="section-title">WINGO • FREE NUMBER GAME</div>
+ <div class="tabs" id="durationTabs">
+  <button class="tab selected" onclick="setDuration(this,'30 Sec')">◷<br>WinGo<br>30 Sec</button>
+  <button class="tab" onclick="setDuration(this,'1 Min')">◷<br>WinGo<br>1 Min</button>
+  <button class="tab" onclick="setDuration(this,'3 Min')">◷<br>WinGo<br>3 Min</button>
+  <button class="tab" onclick="setDuration(this,'5 Min')">◷<br>WinGo<br>5 Min</button>
+ </div>
+ <div class="goldbox">
+  <div class="timerrow"><div><b id="durationLabel">WinGo 30 Sec</b><br><small>Next free round</small></div><div><small>Time remaining</small><div class="timer" id="timer">00:30</div></div></div>
+  <small>Practice round • No entry fee</small>
+ </div>
+ <div class="colorrow">
+  <button class="pick green" onclick="choose('Green',this)">Green</button>
+  <button class="pick violet" onclick="choose('Violet',this)">Violet</button>
+  <button class="pick red" onclick="choose('Red',this)">Red</button>
+ </div>
+ <div class="numbergrid" id="numberGrid"></div>
+ <div class="multis"><button class="multi active" onclick="randomPick()">Random</button><button class="multi active">X1</button><button class="multi">X5</button><button class="multi">X10</button><button class="multi">X20</button></div>
+ <div class="bigsmall"><button onclick="choose('Big',this)">Big</button><button onclick="choose('Small',this)">Small</button></div>
+ <div class="notice">Select a colour, number, Big or Small, then play a free practice round. No wager or cash prize.</div>
+ <div class="result" id="result"><small>YOUR FREE ROUND</small><br><strong>—</strong><p>Choose an option to begin</p></div>
+ <button class="primary" onclick="playRound()">Play Free Round</button>
+ <div class="section-title">RECENT RESULTS</div>
+ <div id="recent" class="notice">No rounds played yet.</div>
+</section>
+
+<section id="history" class="page">
+ <div class="section-title">GAME HISTORY</div>
+ <div class="historytabs"><button class="active">Game history</button><button onclick="alert('Chart view will be added in the next build.')">Chart</button><button onclick="alert('Your practice history is shown below.')">My history</button></div>
+ <div class="tablewrap"><table><thead><tr><th>Period</th><th>Number</th><th>Big / Small</th><th>Colour</th></tr></thead><tbody id="historyRows"><tr><td colspan="4">No practice rounds yet</td></tr></tbody></table></div>
+</section>
+
+
+<section id="payment" class="page">
+ <div class="section-title">BDGKING • DIGITAL SERVICES PAYMENT</div>
+ <div class="hero"><h2>Secure UPI Payment</h2><p>Pay for genuine digital services and subscriptions only.</p></div>
+ <div class="statgrid">
+  <div class="stat">Payment method<b>UPI QR</b></div>
+  <div class="stat">Payment status<b id="payStatus">Not started</b></div>
+ </div>
+ <div class="goldbox" style="text-align:center">
+  <div style="font-size:19px;font-weight:bold;margin-bottom:8px">Scan & Pay</div>
+  <div id="qrPlaceholder" style="width:190px;height:190px;margin:8px auto;background:#fff;color:#333;border:8px solid #fff;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:18px;font-weight:bold">UPI QR CODE<br><small style="font-weight:normal">Merchant QR setup pending</small></div><div style="font-size:13px">Merchant UPI ID: Not configured</div><small>Demo placeholder only. No payment is collected.</small>
+ </div>
+ <div class="section-title">PAYMENT DETAILS</div>
+ <label style="display:block;margin:8px 0 5px;color:#ddd">Select service</label>
+ <select id="serviceSelect" style="width:100%;padding:13px;border-radius:10px;background:#3c3c3c;color:white;border:1px solid #666">
+  <option>Digital service purchase</option><option>Online subscription</option><option>Other digital service</option>
+ </select>
+ <label style="display:block;margin:12px 0 5px;color:#ddd">Order / reference note</label>
+ <input id="payNote" placeholder="Enter your order reference (optional)" style="width:100%;padding:13px;border-radius:10px;background:#3c3c3c;color:white;border:1px solid #666">
+ <div class="notice">After adding a verified merchant UPI QR, customers can scan it in their UPI app. Confirm payments only after checking your bank/payment-provider record. Never trust a screenshot alone.</div>
+ <button class="primary" onclick="markPaymentPending()">I have made the payment</button>
+ <button class="primary" onclick="show('transactions')">View transaction records</button>
+ <div class="section-title">RECENT PAYMENT RECORDS</div>
+ <div id="paymentRecords" class="notice">No payment records yet.</div>
+</section>
+
+<section id="admin" class="page">
+ <div class="section-title">BDGKING • ADMIN DASHBOARD</div>
+ <div class="hero"><h2>Admin Overview</h2><p>Demo controls for genuine digital-service orders only.</p></div>
+ <div class="statgrid">
+  <div class="stat">Payment records<b id="adminTotal">0</b></div>
+  <div class="stat">Awaiting verification<b id="adminPending">0</b></div>
+  <div class="stat">Verified<b id="adminVerified">0</b></div>
+  <div class="stat">Rejected<b id="adminRejected">0</b></div>
+ </div>
+ <div class="section-title">SERVICE CATALOGUE</div>
+ <div class="notice">Digital service purchase • Online subscription • Other digital service</div>
+ <div class="section-title">PAYMENT REVIEW</div>
+ <div class="notice">Only mark a record verified after checking the matching credit in your bank/UPI merchant account. A customer screenshot or “I have paid” button is not proof of receipt.</div>
+ <div class="tablewrap"><table><thead><tr><th>Reference</th><th>Service</th><th>Status</th><th>Review</th></tr></thead><tbody id="adminRows"><tr><td colspan="4">No records yet</td></tr></tbody></table></div>
+ <button class="primary" onclick="show('payment')">Open customer payment page</button>
+ <div class="notice">Prototype limitation: this admin page is not password-protected, does not connect to a bank, and stores records only in this browser session. Do not publish it or use it to handle real customer payments until secure authentication, server-side storage, HTTPS and a payment-provider/bank verification integration are implemented.</div>
+</section>
+<section id="transactions" class="page">
+ <div class="section-title">PAYMENT TRANSACTIONS</div>
+ <div class="notice">This prototype records a payment reference as pending. It does not verify or receive money.</div>
+ <div class="tablewrap"><table><thead><tr><th>Reference</th><th>Service</th><th>Status</th></tr></thead><tbody id="transactionRows"><tr><td colspan="3">No records yet</td></tr></tbody></table></div>
+ <button class="primary" onclick="show('payment')">Back to payment</button>
+</section>
+<section id="account" class="page">
+ <div class="hero"><h2>My Account</h2><p>BDGKING player profile</p></div>
+ <div class="statgrid">
+  <div class="stat">Practice rounds<b id="roundCount">0</b></div>
+  <div class="stat">Correct guesses<b id="correctCount">0</b></div>
+ </div>
+ <div class="section-title">ACCOUNT MENU</div>
+ <div class="notice">👤 Profile details<br><br>📜 Game history<br><br><a href="#" onclick="show('payment');return false" style="color:#f3d98e">▦ UPI digital service payments</a><br><br><a href="#" onclick="show('transactions');return false" style="color:#f3d98e">🧾 Payment transaction history</a><br><br><a href="#" onclick="show('admin');return false" style="color:#f3d98e">🛠 Admin dashboard (demo)</a><br><br>🔔 Notifications<br><br>⚙️ Settings</div>
+ <div class="notice">Payments are only for genuine digital services. No game deposits, betting, withdrawals or cash winnings are supported.</div>
+ <button class="primary" onclick="show('home')">Back to Home</button>
+</section>
+</main>
+<nav class="nav">
+ <button class="active" onclick="show('home',this)"><span>⌂</span>Home</button>
+ <button onclick="show('game',this)"><span>🎮</span>Play</button>
+ <button onclick="show('history',this)"><span>▤</span>History</button>
+ <button onclick="show('account',this)"><span>♙</span>Account</button>
+</nav>
+<script>
+let selected=null,rounds=0,correct=0,roundHistory=[],duration=30,remaining=30;
+const grid=document.getElementById('numberGrid');
+for(let n=0;n<=9;n++){let b=document.createElement('button');b.className='ball '+ballClass(n);b.textContent=n;b.onclick=()=>choose(String(n),b);grid.appendChild(b)}
+function ballClass(n){return n===0?'violet':([1,3,5,7,9].includes(n)?'green':'red')}
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else{let idx={home:0,game:1,history:2,account:3}[id];document.querySelectorAll('.nav button')[idx].classList.add('active')}}
+function choose(v,el){selected=v;document.querySelectorAll('.pick,.ball,.bigsmall button').forEach(x=>x.classList.remove('chosen'));if(el)el.classList.add('chosen');else{[...document.querySelectorAll('.ball')].find(x=>x.textContent===v)?.classList.add('chosen');}}
+function randomPick(){let n=Math.floor(Math.random()*10);choose(String(n),[...document.querySelectorAll('.ball')][n])}
+function setDuration(el,label){document.querySelectorAll('#durationTabs .tab').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');document.getElementById('durationLabel').textContent='WinGo '+label;duration=label==='30 Sec'?30:label==='1 Min'?60:label==='3 Min'?180:300;remaining=duration;updateTimer()}
+function updateTimer(){let m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');document.getElementById('timer').textContent=m+':'+s}
+setInterval(()=>{remaining--;if(remaining<0)remaining=duration;updateTimer()},1000);
+function playRound(){if(!selected){document.getElementById('result').innerHTML='<small>Please select an option first</small>';return}
+ let n=Math.floor(Math.random()*10),size=n<=4?'Small':'Big',color=n===0||n===5?'Violet':([1,3,7,9].includes(n)?'Green':'Red');
+ let win=selected===String(n)||selected===size||selected===color;rounds++;if(win)correct++;
+ let id='BDG'+Date.now().toString().slice(-8);let item={id,n,size,color};roundHistory.unshift(item);
+ document.getElementById('result').innerHTML='<small>FREE ROUND RESULT</small><br><strong>'+n+'</strong><p>'+size+' • '+color+'<br>'+(win?'Your practice guess matched!':'Practice round complete')+'</p>';
+ document.getElementById('recent').textContent=roundHistory.slice(0,5).map(x=>x.n+' · '+x.size+' · '+x.color).join('   |   ');
+ document.getElementById('historyRows').innerHTML=roundHistory.map(x=>'<tr><td>'+x.id+'</td><td class="num" style="color:'+(x.color==='Green'?'#18ae68':x.color==='Red'?'#e34b50':'#c15ce4')+'">'+x.n+'</td><td>'+x.size+'</td><td><span class="dot '+x.color.toLowerCase()+'"></span></td></tr>').join('');
+ document.getElementById('roundCount').textContent=rounds;document.getElementById('correctCount').textContent=correct;
+ selected=null;document.querySelectorAll('.pick,.ball,.bigsmall button').forEach(x=>x.classList.remove('chosen'));
+}
+
+let paymentRecords=[];
+function openPayment(service){document.getElementById('serviceSelect').value=service;show('payment')}
+function markPaymentPending(){
+ const service=document.getElementById('serviceSelect').value;
+ const ref='PAY-'+Date.now().toString().slice(-9);
+ paymentRecords.unshift({ref,service,status:'Pending verification'});
+ document.getElementById('payStatus').textContent='Pending';
+ document.getElementById('paymentRecords').textContent=ref+' • '+service+' • Pending verification';
+ renderPaymentTables();
+ alert('Demo record created. No money receipt is confirmed. Check the bank/UPI account before reviewing this record.');
+}
+function reviewPayment(ref,status){
+ const item=paymentRecords.find(p=>p.ref===ref);if(!item)return;
+ item.status=status;
+ renderPaymentTables();
+}
+function renderPaymentTables(){
+ const count=s=>paymentRecords.filter(p=>p.status===s).length;
+ const rows=paymentRecords.map(p=>'<tr><td>'+p.ref+'</td><td>'+p.service+'</td><td>'+p.status+'</td><td><button class="multi" onclick="reviewPayment(\\''+p.ref+'\\',\\'Verified manually\\')">Verify</button><button class="multi" onclick="reviewPayment(\\''+p.ref+'\\',\\'Rejected\\')">Reject</button></td></tr>').join('');
+ const adminRows=document.getElementById('adminRows');if(adminRows)adminRows.innerHTML=rows||'<tr><td colspan="4">No records yet</td></tr>';
+ const tx=document.getElementById('transactionRows');if(tx)tx.innerHTML=paymentRecords.map(p=>'<tr><td>'+p.ref+'</td><td>'+p.service+'</td><td>'+p.status+'</td></tr>').join('')||'<tr><td colspan="3">No records yet</td></tr>';
+ const total=document.getElementById('adminTotal');if(total)total.textContent=paymentRecords.length;
+ const pending=document.getElementById('adminPending');if(pending)pending.textContent=count('Pending verification');
+ const verified=document.getElementById('adminVerified');if(verified)verified.textContent=count('Verified manually');
+ const rejected=document.getElementById('adminRejected');if(rejected)rejected.textContent=count('Rejected');
+}
+</script>
+</body></html>
